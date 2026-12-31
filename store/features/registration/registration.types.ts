@@ -1,12 +1,13 @@
+import type { SendOtpResponse } from "@/lib/api/auth.types";
+
 export interface RegistrationDetails {
   displayName: string;
   email: string;
 }
 
-export interface RegistrationOtpDetails {
-  message: string;
-  expiresIn: number;
-  resendAfter: number;
+export interface RegistrationOtpDetails extends SendOtpResponse {
+  expiresAt: number;
+  resendAvailableAt: number;
 }
 
 export interface RegistrationState {

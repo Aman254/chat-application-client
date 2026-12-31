@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
-import "./globals.css";
+import { connection } from "next/server";
 import { Suspense } from "react";
+import "./globals.css";
+
 import { ReduxProvider } from "@/components/providers/redux-provider";
+import { AuthProvider } from "@/components/providers/auth-provider";
+import { Toaster } from "sonner";
 
 const roboto = Roboto({
   variable: "--font-roboto",
@@ -16,6 +20,20 @@ export const metadata: Metadata = {
   description: "A little more connected, every day.",
 };
 
+async function AppProviders({ children }: { children: React.ReactNode }) {
+  await connection();
+
+  return (
+    <ReduxProvider>
+      <AuthProvider>
+        {children}
+
+        <Toaster position="top-right" theme="light" richColors closeButton />
+      </AuthProvider>
+    </ReduxProvider>
+  );
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -25,7 +43,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${roboto.variable} font-sans antialiased`}>
         <Suspense fallback={null}>
-          <ReduxProvider>{children}</ReduxProvider>
+          <AppProviders>{children}</AppProviders>
         </Suspense>
       </body>
     </html>
